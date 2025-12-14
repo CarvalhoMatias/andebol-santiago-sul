@@ -122,11 +122,15 @@
       "2025/26": {
         classificacao: {
           m: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=2147068314&single=true&output=csv",
-          f: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=669063797&single=true&output=csv"
+
+          /* ✅ CORRIGIDO: Sénior Feminino 25/26 agora usa gid=216925780 (não o mesmo dos resultados) */
+          f: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_BCGGvtUe-5jH0Yls7hhNA7TDFDQfm6zAiz-j87-sc5OEXwLOVaNSQU20tAtefgTBp87ZzhomfJVq/pub?gid=216925780&single=true&output=csv"
         },
 
         resultados: {
           m: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=669063797&single=true&output=csv",
+
+          /* Resultados 25/26 (F) mantém gid=578159741 */
           f: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_BCGGvtUe-5jH0Yls7hhNA7TDFDQfm6zAiz-j87-sc5OEXwLOVaNSQU20tAtefgTBp87ZzhomfJVq/pub?gid=578159741&single=true&output=csv"
         },
 
@@ -147,21 +151,28 @@
     async function carregarTabela(id, url){
       const el = document.getElementById(id);
       if (!url){ el.innerHTML = "<p class='status'>Em breve…</p>"; return; }
+
       try{
-        const resp = await fetch(url);
+        const resp = await fetch(url, { cache: "no-store" });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+
         const text = await resp.text();
 
-        // NOTE: parsing simples (sem aspas). Mantido como está para não mexer no resto do site.
-        const linhas = text.trim().split("\n").map(l=>l.split(","));
+        // CSV simples (assumindo que não há vírgulas dentro de aspas)
+        const linhas = text.trim().split("\n").map(l => l.split(","));
+        if(!linhas.length || !linhas[0].length) throw new Error("CSV vazio");
 
         let html = "<table><thead><tr>";
-        linhas[0].forEach(c=>html += `<th>${c}</th>`);
+        linhas[0].forEach(c=> html += `<th>${c}</th>`);
         html += "</tr></thead><tbody>";
+
         for(let i=1;i<linhas.length;i++){
+          if(linhas[i].length === 1 && linhas[i][0] === "") continue;
           html += "<tr>";
-          linhas[i].forEach(c=>html += `<td>${c}</td>`);
+          linhas[i].forEach(c=> html += `<td>${c}</td>`);
           html += "</tr>";
         }
+
         html += "</tbody></table>";
         el.innerHTML = html;
       }catch(e){
