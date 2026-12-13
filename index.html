@@ -27,7 +27,7 @@
 <div><p class="eyebrow">Andebol regional</p><h1>O andebol de Santiago Sul, num só lugar.</h1><p>Consulta as competições, acompanha os resultados e encontra a informação institucional da ARASSUL.</p><div class="actions"><a class="btn primary" href="#resultados">Consultar resultados</a><a class="btn ghost" href="#competicoes">Ver classificações</a></div></div>
 <div class="court-art" aria-hidden="true"><div class="court"><div class="arc left"></div><div class="arc right"></div><div class="center"></div><div class="ball"></div></div></div>
 </div></div>
-<div class="wrap section"><div class="section-head"><div><p class="eyebrow">Competições</p><h2>Acompanhar o campeonato</h2><p>Épocas disponíveis: 2024/25 e 2025/26.</p></div><a class="textlink" href="#competicoes">Todas as competições</a></div>
+<div class="wrap section"><div class="section-head"><div><p class="eyebrow">Competições</p><h2>Acompanhar o campeonato</h2><p>Época atual: 2026/27 · Arquivo: 2025/26 e 2024/25.</p></div><a class="textlink" href="#competicoes">Todas as competições</a></div>
 <div class="cardgrid"><a class="card quick" href="#competicoes"><span class="mark"></span><h3>Classificações</h3><p>Posições e pontuações das equipas.</p><span class="arrow" aria-hidden="true">→</span></a><a class="card quick" href="#resultados"><span class="mark"></span><h3>Resultados</h3><p>Jogos e resultados por época.</p><span class="arrow" aria-hidden="true">→</span></a><a class="card quick" href="#marcadores"><span class="mark"></span><h3>Melhores marcadores</h3><p>Estatísticas individuais por categoria.</p><span class="arrow" aria-hidden="true">→</span></a></div>
 </div>
 <div class="wrap"><div class="section-head"><div><h2>Informação institucional</h2></div></div><div class="split"><article class="card mini"><h3>Comunicados e decisões</h3><p>Área destinada aos comunicados oficiais e às decisões do Conselho de Disciplina autorizadas para divulgação.</p><a href="#disciplina" class="textlink">Consultar Conselho de Disciplina</a></article><article class="card mini"><h3>Regulamentos e circulares</h3><p>Documentos oficiais e referências das competições.</p><a href="#documentos" class="textlink">Consultar documentação</a></article></div></div>
@@ -36,7 +36,7 @@
 <section id="competicoes" class="page" hidden>
 <div class="pagehead"><div class="wrap"><p class="eyebrow">Andebol regional</p><h1>Competições</h1><p>Classificações, resultados e melhores marcadores. Seleciona a época e a categoria.</p></div></div>
 <div class="wrap section"><div class="controls">
-<label class="field">Época<select id="season"><option value="2025/26">2025/26</option><option value="2024/25">2024/25</option></select></label>
+<label class="field">Época<select id="season"><option value="2026/27" selected>2026/27</option><option value="2025/26">2025/26</option><option value="2024/25">2024/25</option></select></label>
 <label class="field">Categoria<select id="category"><option value="all">Todas</option><option value="m">Sénior masculino</option><option value="f">Sénior feminino</option></select></label>
 <label class="field search">Pesquisar na tabela<input id="query" type="search" placeholder="Equipa, jogador ou resultado"></label>
 <button class="btn" id="refresh" type="button">Atualizar dados</button></div>
@@ -44,7 +44,7 @@
 <div id="data-area" aria-live="polite">
 <article id="card-m" class="card data-card"><div class="datahead"><div><h2>Sénior masculino</h2><p id="subtitle-m"></p></div><a class="textlink source" id="source-m" href="#" target="_blank" rel="noopener noreferrer">Fonte CSV</a></div><div class="tablewrap" id="data-m"></div></article>
 <article id="card-f" class="card data-card"><div class="datahead"><div><h2>Sénior feminino</h2><p id="subtitle-f"></p></div><a class="textlink source" id="source-f" href="#" target="_blank" rel="noopener noreferrer">Fonte CSV</a></div><div class="tablewrap" id="data-f"></div></article>
-</div><p class="footnote">Fonte: folhas de cálculo já utilizadas na página pública da ARASSUL. A época 2026/27 será adicionada quando a fonte oficial estiver disponível. </p></div>
+</div><p class="footnote">Fonte: folhas de cálculo já utilizadas na página pública da ARASSUL. Os dados da época 2026/27 são provisórios até à homologação oficial; os desempates e deduções disciplinares carecem de validação.</p></div>
 </section>
 <section id="historico" class="page" hidden>
 <div class="pagehead"><div class="wrap"><p class="eyebrow">Memória desportiva</p><h1>Arquivo histórico e campeões</h1><p>Campeões regionais de Santiago Sul, seniores masculinos e femininos, por ano de conclusão do campeonato, de 2007 a 2026. Registo em construção.</p></div></div>
@@ -62,6 +62,7 @@
 <script>
 'use strict';
 const DATA = {
+  "2026/27": {"classificacao":{"m":"https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=26027001&single=true&output=csv","f":"https://docs.google.com/spreadsheets/d/e/2PACX-1vT_BCGGvtUe-5jH0Yls7hhNA7TDFDQfm6zAiz-j87-sc5OEXwLOVaNSQU20tAtefgTBp87ZzhomfJVq/pub?gid=26027011&single=true&output=csv"},"resultados":{"m":"https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=26027002&single=true&output=csv","f":"https://docs.google.com/spreadsheets/d/e/2PACX-1vT_BCGGvtUe-5jH0Yls7hhNA7TDFDQfm6zAiz-j87-sc5OEXwLOVaNSQU20tAtefgTBp87ZzhomfJVq/pub?gid=26027012&single=true&output=csv"},"marcadores":{"m":"https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=26027004&single=true&output=csv","f":"https://docs.google.com/spreadsheets/d/e/2PACX-1vT_BCGGvtUe-5jH0Yls7hhNA7TDFDQfm6zAiz-j87-sc5OEXwLOVaNSQU20tAtefgTBp87ZzhomfJVq/pub?gid=26027014&single=true&output=csv"}},
       "2024/25": {
         classificacao: {
           m: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSmGgChlRuHWXjidxaYH9QLW-ICqBLqO3bXcQOXElNaffXDacs7eTb6qjEpMYKzSq-IFJN94i4ajbX-/pub?gid=0&single=true&output=csv",
@@ -146,9 +147,10 @@ function renderTable(sex){
  for(let i=0;i<n;i++){const th=document.createElement('th');th.scope='col';th.textContent=data.rows[0][i]??'';head.append(th);}
  const body=table.createTBody();
  const matched=data.rows.slice(1).filter(r=>!q||r.join(' ').toLocaleLowerCase('pt').includes(q));
+ if(type==='classificacao'&&byId('season').value==='2026/27'){const ix=data.rows[0].findIndex(c=>c.trim().toLocaleLowerCase('pt')==='pontos');if(ix>=0)matched.sort((a,b)=>(Number(b[ix])||0)-(Number(a[ix])||0));}
  for(const line of matched){const tr=body.insertRow();for(let i=0;i<n;i++)tr.insertCell().textContent=line[i]??'';}
  el.append(table);
- if(!matched.length){const p=document.createElement('p');p.className='state';p.textContent=q?'Nenhum registo corresponde à pesquisa.':'Não existem registos disponíveis.';el.append(p);}
+ if(!matched.length){const p=document.createElement('p');p.className='state';p.textContent=q?'Nenhum registo corresponde à pesquisa.':byId('season').value==='2026/27'?'Ainda não existem registos para esta época.':'Não existem registos disponíveis.';el.append(p);}
 }
 async function loadData(){
  const id=++request;if(controller)controller.abort();controller=new AbortController();
